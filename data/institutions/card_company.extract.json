@@ -1,0 +1,35 @@
+{
+  "source_format": "cardco.extract.v2",
+  "issuer": "Aurora Card Company",
+  "customer_reference": "P-001",
+  "card_program": {
+    "program_id": "tier-p-001",
+    "mcb_quota": 5,
+    "goodwill_budget": 500000
+  },
+  "card_accounts": [
+    {
+      "pan_ref": "CARD-P001-01",
+      "limit_usd": 0,
+      "settle": "D+0"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "inst-aurora-card",
+      "rel": "SERVES",
+      "to": "P-001"
+    },
+    {
+      "from": "P-001",
+      "rel": "CLASSIFIED_AS",
+      "to": "UltraDifferentiatedClient"
+    },
+    {
+      "from": "inst-aurora-card",
+      "rel": "GRANTS",
+      "to": "benefit-mcb-invite"
+    }
+  ],
+  "internal_notes": "synthetic scoring note; excluded from client channels"
+}

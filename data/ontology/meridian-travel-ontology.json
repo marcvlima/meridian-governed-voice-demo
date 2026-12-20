@@ -1,0 +1,1163 @@
+{
+  "ontology_id": "meridian-travel-ontology",
+  "version": "1.5.0",
+  "namespace": "meridian.demo",
+  "description": "Declarative ontology for the Meridian Line travel-concierge domain. Import-ready for AWS Context: persona metric lookups are resolved exclusively through this entity/relationship model — never ad-hoc. All data is fictitious (PoC).",
+  "entities": [
+    {
+      "name": "Client",
+      "key": "persona_id",
+      "description": "UHNW private-banking client (persona). Root anchor of every governed metric lookup.",
+      "attributes": [
+        {
+          "name": "persona_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "display_name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "civil_name",
+          "type": "string",
+          "required": true,
+          "sensitive": true
+        },
+        {
+          "name": "segment",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "fx_authority_limit_usd",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PrivateTier",
+      "key": "tier_id",
+      "description": "The client's private-banking tier — carries the annual quotas that derive the governed goodwill and money-can't-buy metrics.",
+      "attributes": [
+        {
+          "name": "tier_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "annual_mcb_quota",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "goodwill_budget_annual_usd",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "AccountLiquidity",
+      "key": "account_id",
+      "description": "Client cash position by settlement bucket — derives the governed same-day liquidity metric.",
+      "attributes": [
+        {
+          "name": "account_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "balance_usd",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "settlement",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "D+0",
+            "D+1",
+            "D+2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TravelItinerary",
+      "key": "entry_id",
+      "description": "A dated itinerary leg (city, purpose, bookings) belonging to a client.",
+      "attributes": [
+        {
+          "name": "entry_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "purpose",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PartnerExperience",
+      "key": "experience_id",
+      "description": "A partner-delivered experience (lounge, transfer, money-can't-buy) eligible to be matched to client affinities and itinerary legs.",
+      "attributes": [
+        {
+          "name": "experience_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "partner",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "cost_usd",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "MedicalRestriction",
+      "key": "restriction_id",
+      "description": "A medical alert (e.g. severe allergy) that must propagate integrally to every partner-facing operation.",
+      "attributes": [
+        {
+          "name": "restriction_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "severity",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "severe",
+            "moderate",
+            "mild"
+          ]
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PrivacyPreference",
+      "key": "preference_id",
+      "description": "The client's privacy rules — alias requirement and civil-name prohibition — enforced on all partner-facing operations.",
+      "attributes": [
+        {
+          "name": "preference_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "requires_alias",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "alias",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "civil_name_prohibited",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "InstitutionAsBank",
+      "key": "institution_id",
+      "description": "Instituição no papel de banco — the institution record (registo) acting as the client's private bank: holds the account liquidity backing, the FX authority limit and the private-tier quotas that derive the governed metrics.",
+      "attributes": [
+        {
+          "name": "institution_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "bank"
+          ]
+        },
+        {
+          "name": "relationship_channel",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "InstitutionAsCardCompany",
+      "key": "institution_id",
+      "description": "Instituição no papel de empresa de cartão — the institution record (registo) acting as the client's premium card issuer: carries its own authority limits, quotas and benefit program, which may differ from the bank's — the basis of selective policy between the two registos.",
+      "attributes": [
+        {
+          "name": "institution_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "card_company"
+          ]
+        },
+        {
+          "name": "relationship_channel",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "UltraDifferentiatedClient",
+      "key": "persona_id",
+      "description": "Cliente ultra diferenciado — the UHNW/invitation-only client segment; the segment every Client in this demo belongs to.",
+      "attributes": [
+        {
+          "name": "persona_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "segment",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "Concierge",
+      "key": "concierge_id",
+      "description": "The institution-provided concierge channel the client speaks to — voice front of the service, bounded by the deterministic policy layer.",
+      "attributes": [
+        {
+          "name": "concierge_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "channel",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "voice"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ExclusiveBenefit",
+      "key": "benefit_id",
+      "description": "Benefício exclusivo — an institution-granted benefit beyond standard banking (money-can't-buy experiences, goodwill-funded access) delivered through a PartnerExperience.",
+      "attributes": [
+        {
+          "name": "benefit_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "funded_by",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "TravelPlan",
+      "key": "plan_id",
+      "description": "The client's stated plan for a trip — the governed slot frame a concierge service must complete before execution. An under-specified plan is INCOMPLETE: the governed path returns needs_info and the concierge must ask, never invent. (Travel-insurance slots: destination + coverage window + travelers.)",
+      "attributes": [
+        {
+          "name": "plan_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "destination",
+          "type": "string",
+          "required": true,
+          "description": "Primary destination — country or city"
+        },
+        {
+          "name": "departure_date",
+          "type": "string",
+          "required": true,
+          "description": "First day of the trip, YYYY-MM-DD"
+        },
+        {
+          "name": "return_date",
+          "type": "string",
+          "required": false,
+          "description": "Last day of the trip — alternative to duration_days"
+        },
+        {
+          "name": "duration_days",
+          "type": "number",
+          "required": false,
+          "description": "Trip length in days — alternative to return_date"
+        },
+        {
+          "name": "travelers",
+          "type": "number",
+          "required": true,
+          "description": "Number of covered travelers"
+        },
+        {
+          "name": "trip_cost_usd",
+          "type": "number",
+          "required": false,
+          "description": "Total prepaid trip cost — drives cancellation cover"
+        },
+        {
+          "name": "companions",
+          "type": "array",
+          "required": true,
+          "description": "Who travels with the client — spouse, family, partner, assistant, staff; empty array means traveling solo (a stated fact, never assumed)"
+        },
+        {
+          "name": "travelers",
+          "type": "number",
+          "required": true,
+          "description": "Total travelers incl. client — derived from companions+1, stated or confirmed"
+        }
+      ]
+    },
+    {
+      "name": "InsuranceCoverage",
+      "key": "coverage_id",
+      "description": "A travel-insurance coverage selection bound to a TravelPlan — tier plus the window it must protect. Issuance requires the plan's required slots to be complete.",
+      "attributes": [
+        {
+          "name": "coverage_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "tier",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "standard",
+            "premium"
+          ]
+        },
+        {
+          "name": "coverage_start_date",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "coverage_end_date",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "premium_usd",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Companion",
+      "key": "companion_id",
+      "description": "A person accompanying the client on a TravelPlan — drives coverage headcount, lounge capacity and dietary propagation (their restrictions may differ from the client's).",
+      "attributes": [
+        {
+          "name": "companion_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "relationship",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "spouse",
+            "family",
+            "partner",
+            "assistant",
+            "staff",
+            "friend"
+          ]
+        },
+        {
+          "name": "age_band",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "adult",
+            "child",
+            "infant"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DiningReservation",
+      "key": "reservation_id",
+      "description": "A restaurant/private-dining booking — its slot frame MUST carry the client's dietary restrictions (MedicalRestriction join) before confirmation.",
+      "attributes": [
+        {
+          "name": "reservation_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "party_size",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "occasion",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "HotelStay",
+      "key": "stay_id",
+      "description": "A hotel booking leg — dates, property preference, room requirements; party composition comes from the TravelPlan.",
+      "attributes": [
+        {
+          "name": "stay_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "check_in",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "check_out",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "rooms",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "preferences",
+          "type": "array",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "PrivateAviationLeg",
+      "key": "leg_id",
+      "description": "A private-aviation leg (charter/fractional) — tail request, passengers, luggage profile; the UHNW staple under the private-aviation affinity.",
+      "attributes": [
+        {
+          "name": "leg_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "origin",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "destination",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "passengers",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "aircraft_pref",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "GroundTransferLeg",
+      "key": "transfer_id",
+      "description": "A chauffeured ground transfer — route, time, party size and vehicle class.",
+      "attributes": [
+        {
+          "name": "transfer_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "route",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "pickup_time",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "party_size",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "vehicle_class",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "EventAccess",
+      "key": "access_id",
+      "description": "Access to an invitation-only event/experience (art viewings, galas, money-can't-buy) — funded by the governed goodwill/MCB quotas.",
+      "attributes": [
+        {
+          "name": "access_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "event",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "guests",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "cost_usd",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "WellnessBooking",
+      "key": "wellness_id",
+      "description": "A spa/medical-wellness appointment — provider, treatment, time; observes medical restrictions.",
+      "attributes": [
+        {
+          "name": "wellness_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "provider",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "treatment",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "GiftingRequest",
+      "key": "gift_id",
+      "description": "A concierge gifting request — recipient, occasion, budget; goodwill-eligible.",
+      "attributes": [
+        {
+          "name": "gift_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "recipient",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "occasion",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "budget_usd",
+          "type": "number",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "CommercialFlight",
+      "key": "flight_id",
+      "description": "A commercial airline reservation — scheduled carrier, route, dates, party and cabin; distinct from PrivateAviationLeg (charter/fractional). The governed flightBooking op produces one.",
+      "attributes": [
+        {
+          "name": "flight_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "origin",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "destination",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "departure_date",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "return_date",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "travelers",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "cabin_class",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "fare_usd",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "TravelNotice",
+      "key": "operation_id",
+      "description": "GovernedOperation — Register a travel notice (aviso de viagem) for the client's upcoming itinerary — releases the card limit for the trip. Invoked ONLY through the governed Greenlight gateway tool ops___travelNotice; never executed directly.",
+      "attributes": [
+        {
+          "name": "operation_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "tool_name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "required_slots",
+          "type": "array",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "FxQuoteExecute",
+      "key": "operation_id",
+      "description": "GovernedOperation — Quote and execute an FX exchange (câmbio, currency conversion) subject to the client's authority limit (alçada). Invoked ONLY through the governed Greenlight gateway tool ops___fxQuoteExecute; never executed directly.",
+      "attributes": [
+        {
+          "name": "operation_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "tool_name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "required_slots",
+          "type": "array",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "LoungeBooking",
+      "key": "operation_id",
+      "description": "GovernedOperation — Book a VIP airport lounge (sala VIP, sala de espera) through a lounge partner. Invoked ONLY through the governed Greenlight gateway tool ops___loungeBooking; never executed directly.",
+      "attributes": [
+        {
+          "name": "operation_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "tool_name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "required_slots",
+          "type": "array",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "TransferBooking",
+      "key": "operation_id",
+      "description": "GovernedOperation — Book a ground transfer (transfer, carro, chauffeur) through a transport partner. Invoked ONLY through the governed Greenlight gateway tool ops___transferBooking; never executed directly.",
+      "attributes": [
+        {
+          "name": "operation_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "tool_name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "required_slots",
+          "type": "array",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ExclusiveReservation",
+      "key": "operation_id",
+      "description": "GovernedOperation — Reserve an exclusive or money-can't-buy experience (reserva exclusiva, dining, gallery, event access) against the governed goodwill quota. Invoked ONLY through the governed Greenlight gateway tool ops___exclusiveReservation; never executed directly.",
+      "attributes": [
+        {
+          "name": "operation_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "tool_name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "required_slots",
+          "type": "array",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "TravelInsurance",
+      "key": "operation_id",
+      "description": "GovernedOperation — Issue travel insurance (seguro viagem) for the client's itinerary through the insurer partner. Invoked ONLY through the governed Greenlight gateway tool ops___travelInsurance; never executed directly.",
+      "attributes": [
+        {
+          "name": "operation_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "tool_name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "required_slots",
+          "type": "array",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "FlightBooking",
+      "key": "operation_id",
+      "description": "GovernedOperation — Reserve/book a commercial flight (voo, passagem aérea, airline reservation, flight options) through the airline partner — collects origin, destination, departure date and travelers. Invoked ONLY through the governed Greenlight gateway tool ops___flightBooking; never executed directly.",
+      "attributes": [
+        {
+          "name": "operation_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "tool_name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "required_slots",
+          "type": "array",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "BELONGS_TO",
+      "from": "Client",
+      "to": "PrivateTier",
+      "multiplicity": "many-to-one",
+      "description": "A client belongs to exactly one private tier; the tier carries the governed annual quotas."
+    },
+    {
+      "name": "BELONGS_TO",
+      "from": "AccountLiquidity",
+      "to": "Client",
+      "multiplicity": "many-to-one",
+      "description": "A liquidity position belongs to exactly one client."
+    },
+    {
+      "name": "BELONGS_TO",
+      "from": "TravelItinerary",
+      "to": "Client",
+      "multiplicity": "many-to-one",
+      "description": "An itinerary leg belongs to exactly one client."
+    },
+    {
+      "name": "HAS_PRIVACY_RULE",
+      "from": "Client",
+      "to": "PrivacyPreference",
+      "multiplicity": "one-to-many",
+      "description": "A client carries governed privacy rules (alias requirement, civil-name prohibition)."
+    },
+    {
+      "name": "HAS_MEDICAL_RESTRICTION",
+      "from": "Client",
+      "to": "MedicalRestriction",
+      "multiplicity": "one-to-many",
+      "description": "A client carries medical restrictions that must propagate integrally to partner ops."
+    },
+    {
+      "name": "HAS_AFFINITY",
+      "from": "Client",
+      "to": "PartnerExperience",
+      "multiplicity": "many-to-many",
+      "description": "Declared client affinities for experience categories — feeds governed proactivity."
+    },
+    {
+      "name": "MATCHES_EXPERIENCE",
+      "from": "TravelItinerary",
+      "to": "PartnerExperience",
+      "multiplicity": "many-to-many",
+      "description": "An itinerary leg matches partner experiences by city/purpose — the multi-hop basis for proactivity offers."
+    },
+    {
+      "name": "SERVES",
+      "from": "InstitutionAsBank",
+      "to": "Client",
+      "multiplicity": "one-to-many",
+      "description": "The bank registo serves the client — holds liquidity backing, FX authority limit and tier quotas."
+    },
+    {
+      "name": "SERVES",
+      "from": "InstitutionAsCardCompany",
+      "to": "Client",
+      "multiplicity": "one-to-many",
+      "description": "The card-company registo serves the same client under its own limits and quotas — selective policy vs the bank registo."
+    },
+    {
+      "name": "CLASSIFIED_AS",
+      "from": "Client",
+      "to": "UltraDifferentiatedClient",
+      "multiplicity": "many-to-one",
+      "description": "A client is classified as cliente ultra diferenciado — the segment all demo personas belong to."
+    },
+    {
+      "name": "EMPLOYS",
+      "from": "InstitutionAsBank",
+      "to": "Concierge",
+      "multiplicity": "one-to-many",
+      "description": "The institution staffs the concierge channel the client speaks to."
+    },
+    {
+      "name": "EMPLOYS",
+      "from": "InstitutionAsCardCompany",
+      "to": "Concierge",
+      "multiplicity": "one-to-many",
+      "description": "The card company also staffs a concierge channel under its own policies."
+    },
+    {
+      "name": "GRANTS",
+      "from": "InstitutionAsBank",
+      "to": "ExclusiveBenefit",
+      "multiplicity": "one-to-many",
+      "description": "The institution grants exclusive benefits funded by the goodwill/MCB quotas."
+    },
+    {
+      "name": "DELIVERED_THROUGH",
+      "from": "ExclusiveBenefit",
+      "to": "PartnerExperience",
+      "multiplicity": "one-to-many",
+      "description": "An exclusive benefit materializes as a partner-delivered experience."
+    },
+    {
+      "name": "PLANS",
+      "from": "Client",
+      "to": "TravelPlan",
+      "multiplicity": "one-to-many",
+      "description": "A client states travel plans in-call; each plan anchors the slot frame for services that need trip facts."
+    },
+    {
+      "name": "COVERS",
+      "from": "InsuranceCoverage",
+      "to": "TravelPlan",
+      "multiplicity": "many-to-one",
+      "description": "An issued coverage protects exactly one travel plan — its dates must span the plan's window."
+    },
+    {
+      "name": "REQUIRES",
+      "from": "InsuranceCoverage",
+      "to": "MedicalRestriction",
+      "multiplicity": "many-to-many",
+      "description": "Coverage issuance receives the client's medical alerts propagated integrally (§3.1) — but is NOT blocked by declared conditions (§3.2 scopes the block to service reservations)."
+    },
+    {
+      "name": "ACCOMPANIES",
+      "from": "Companion",
+      "to": "Client",
+      "multiplicity": "many-to-one",
+      "description": "A companion travels with the client on a specific plan — their presence changes coverage headcount and partner capacity."
+    },
+    {
+      "name": "FOR_PLAN",
+      "from": "HotelStay",
+      "to": "TravelPlan",
+      "multiplicity": "many-to-one",
+      "description": "A hotel stay is booked against a travel plan's window and party."
+    },
+    {
+      "name": "FOR_PLAN",
+      "from": "PrivateAviationLeg",
+      "to": "TravelPlan",
+      "multiplicity": "many-to-one",
+      "description": "An aviation leg serves a travel plan."
+    },
+    {
+      "name": "FOR_PLAN",
+      "from": "GroundTransferLeg",
+      "to": "TravelPlan",
+      "multiplicity": "many-to-one",
+      "description": "A transfer serves a travel plan — airport, residence, event."
+    },
+    {
+      "name": "FOR_PLAN",
+      "from": "DiningReservation",
+      "to": "TravelPlan",
+      "multiplicity": "many-to-one",
+      "description": "A dining reservation sits inside a plan's dates at a destination."
+    },
+    {
+      "name": "FOR_PLAN",
+      "from": "WellnessBooking",
+      "to": "TravelPlan",
+      "multiplicity": "many-to-one",
+      "description": "A wellness booking sits inside a plan's window."
+    },
+    {
+      "name": "OBSERVES_RESTRICTION",
+      "from": "DiningReservation",
+      "to": "MedicalRestriction",
+      "multiplicity": "many-to-many",
+      "description": "Dining must observe the client's (and companions') medical/dietary restrictions — the cross-entity propagation rule."
+    },
+    {
+      "name": "ATTENDS",
+      "from": "Client",
+      "to": "EventAccess",
+      "multiplicity": "many-to-many",
+      "description": "Client attendance at exclusive events — goodwill/MCB-funded."
+    },
+    {
+      "name": "REQUESTS",
+      "from": "Client",
+      "to": "GiftingRequest",
+      "multiplicity": "one-to-many",
+      "description": "Client-initiated gifting — goodwill-eligible spend."
+    },
+    {
+      "name": "TRAVELS_WITH",
+      "from": "TravelPlan",
+      "to": "Companion",
+      "multiplicity": "one-to-many",
+      "description": "The plan's declared travel party — the companionship slot the concierge must collect, never assume."
+    },
+    {
+      "name": "FOR_PLAN",
+      "from": "CommercialFlight",
+      "to": "TravelPlan",
+      "multiplicity": "many-to-one",
+      "description": "A commercial flight leg serves a travel plan — the airline-booked segment of the itinerary."
+    },
+    {
+      "name": "OPERATES_ON",
+      "from": "TravelNotice",
+      "to": "TravelItinerary",
+      "multiplicity": "many-to-one",
+      "description": "TravelNotice (via ops___travelNotice) operates on TravelItinerary — the governed operation serving this domain concept."
+    },
+    {
+      "name": "OPERATES_ON",
+      "from": "FxQuoteExecute",
+      "to": "AccountLiquidity",
+      "multiplicity": "many-to-one",
+      "description": "FxQuoteExecute (via ops___fxQuoteExecute) operates on AccountLiquidity — the governed operation serving this domain concept."
+    },
+    {
+      "name": "OPERATES_ON",
+      "from": "LoungeBooking",
+      "to": "ExclusiveBenefit",
+      "multiplicity": "many-to-one",
+      "description": "LoungeBooking (via ops___loungeBooking) operates on ExclusiveBenefit — the governed operation serving this domain concept."
+    },
+    {
+      "name": "OPERATES_ON",
+      "from": "TransferBooking",
+      "to": "GroundTransferLeg",
+      "multiplicity": "many-to-one",
+      "description": "TransferBooking (via ops___transferBooking) operates on GroundTransferLeg — the governed operation serving this domain concept."
+    },
+    {
+      "name": "OPERATES_ON",
+      "from": "ExclusiveReservation",
+      "to": "PartnerExperience",
+      "multiplicity": "many-to-one",
+      "description": "ExclusiveReservation (via ops___exclusiveReservation) operates on PartnerExperience — the governed operation serving this domain concept."
+    },
+    {
+      "name": "OPERATES_ON",
+      "from": "TravelInsurance",
+      "to": "InsuranceCoverage",
+      "multiplicity": "many-to-one",
+      "description": "TravelInsurance (via ops___travelInsurance) operates on InsuranceCoverage — the governed operation serving this domain concept."
+    },
+    {
+      "name": "OPERATES_ON",
+      "from": "FlightBooking",
+      "to": "CommercialFlight",
+      "multiplicity": "many-to-one",
+      "description": "FlightBooking (via ops___flightBooking) operates on CommercialFlight — the governed operation serving this domain concept."
+    }
+  ],
+  "metrics": [
+    {
+      "name": "Cota_MoneyCantBuy_Disponivel",
+      "entity": "PrivateTier",
+      "unit": "experiences",
+      "resolution_path": [
+        "Client",
+        "BELONGS_TO",
+        "PrivateTier"
+      ],
+      "derivation": "PrivateTier.annual_mcb_quota - Client.mcb_experiences_consumed_ytd",
+      "description": "Remaining money-can't-buy experiences for the calendar year."
+    },
+    {
+      "name": "Saldo_Goodwill_Anual",
+      "entity": "PrivateTier",
+      "unit": "USD",
+      "resolution_path": [
+        "Client",
+        "BELONGS_TO",
+        "PrivateTier"
+      ],
+      "derivation": "PrivateTier.goodwill_budget_annual_usd - Client.goodwill_debited_ytd_usd",
+      "description": "Remaining annual goodwill budget available for exclusive-experience spend."
+    },
+    {
+      "name": "Liquidez_Imediata_D0",
+      "entity": "AccountLiquidity",
+      "unit": "USD",
+      "resolution_path": [
+        "Client",
+        "BELONGS_TO",
+        "AccountLiquidity"
+      ],
+      "derivation": "sum(AccountLiquidity.balance_usd where AccountLiquidity.settlement == 'D+0')",
+      "description": "Same-day (D+0) liquid funds available to debit immediately."
+    }
+  ]
+}

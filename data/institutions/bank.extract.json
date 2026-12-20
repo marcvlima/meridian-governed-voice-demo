@@ -1,0 +1,43 @@
+{
+  "formato": "bank.extract.v1",
+  "banco": "Meridian Private Bank",
+  "cliente": {
+    "id": "P-001",
+    "relacionamento": "private"
+  },
+  "contas": [
+    {
+      "numero": "ACC-P001-D0",
+      "saldo_usd": 2500000,
+      "liquidacao": "D+0"
+    },
+    {
+      "numero": "ACC-P001-D1",
+      "saldo_usd": 900000,
+      "liquidacao": "D+1"
+    }
+  ],
+  "nivel": {
+    "codigo": "tier-p-001",
+    "cota_mcb_anual": 5,
+    "orcamento_goodwill_usd": 500000
+  },
+  "alcada_cambio_usd": 250000,
+  "vinculos": [
+    {
+      "origem": "inst-meridian-bank",
+      "tipo": "SERVES",
+      "destino": "P-001"
+    },
+    {
+      "origem": "inst-meridian-bank",
+      "tipo": "EMPLOYS",
+      "destino": "concierge-voice-01"
+    }
+  ],
+  "campo_legado": "X-LEGACY-9982",
+  "metadados_internos": {
+    "gerado_em": "2026-01-05T00:00:00Z",
+    "sistema": "core-banking-br"
+  }
+}

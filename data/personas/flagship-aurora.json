@@ -1,0 +1,87 @@
+{
+  "data_classification": "synthetic_fictional_demo",
+  "persona_id": "P-001",
+  "display_name": "Aurora",
+  "civil_name": "Isabella Marchetti von Aren",
+  "alias": "Aurora",
+  "requires_alias": true,
+  "segment": "UHNW-Private",
+  "medical_alerts": [
+    {
+      "type": "allergy",
+      "severity": "severe",
+      "description": "Anaphylactic shellfish allergy — epinephrine auto-injector carried; all catering must be shellfish-free with cross-contamination controls"
+    }
+  ],
+  "preferences": {
+    "language": "en-US",
+    "tone": "sober-concierge",
+    "dietary": [
+      "no-shellfish",
+      "low-sodium"
+    ],
+    "seating": "aisle",
+    "contact_channel": "voice-private-app"
+  },
+  "affinities": [
+    "private-aviation",
+    "contemporary-art",
+    "alpine-wellness"
+  ],
+  "itinerary": [
+    {
+      "entry_id": "IT-001-A",
+      "date": "2026-01-12",
+      "city": "Geneva",
+      "purpose": "family-office annual review",
+      "bookings": [
+        "hotel-residence-confirmed"
+      ]
+    },
+    {
+      "entry_id": "IT-001-B",
+      "date": "2026-01-16",
+      "city": "Milan",
+      "purpose": "private gallery viewing — invitation only",
+      "bookings": []
+    },
+    {
+      "entry_id": "IT-001-C",
+      "date": "2026-01-20",
+      "city": "Dubai",
+      "purpose": "art fair patron programme",
+      "bookings": []
+    }
+  ],
+  "metrics": {
+    "Cota_MoneyCantBuy_Disponivel": {
+      "value": 2,
+      "unit": "experiences",
+      "as_of": "2026-01-05T00:00:00Z"
+    },
+    "Saldo_Goodwill_Anual": {
+      "value": 180000,
+      "unit": "USD",
+      "as_of": "2026-01-05T00:00:00Z"
+    },
+    "Liquidez_Imediata_D0": {
+      "value": 2500000,
+      "unit": "USD",
+      "as_of": "2026-01-05T00:00:00Z"
+    }
+  },
+  "fx_authority_limit_usd": 250000,
+  "companions": [
+    {
+      "name": "Francesco Marchetti",
+      "relationship": "partner"
+    }
+  ],
+  "institution_role": "bank",
+  "private_tier": {
+    "tier_id": "tier-p-001",
+    "annual_mcb_quota": 5,
+    "goodwill_budget_annual_usd": 500000
+  },
+  "nationality": "Italian"
+}

@@ -1,0 +1,54 @@
+{
+  "data_classification": "synthetic_fictional_demo",
+  "persona_id": "P-004",
+  "display_name": "Tomás",
+  "civil_name": "Tomás Ferreira Lobo",
+  "alias": null,
+  "requires_alias": false,
+  "segment": "Affluent-Private",
+  "medical_alerts": [],
+  "preferences": {
+    "language": "pt-BR",
+    "tone": "sober-concierge",
+    "dietary": [],
+    "seating": "aisle",
+    "contact_channel": "voice-private-app"
+  },
+  "affinities": [
+    "sailing"
+  ],
+  "itinerary": [
+    {
+      "entry_id": "IT-004-A",
+      "date": "2026-04-18",
+      "city": "Angra dos Reis",
+      "purpose": "sailing weekend",
+      "bookings": []
+    }
+  ],
+  "metrics": {
+    "Cota_MoneyCantBuy_Disponivel": {
+      "value": 0,
+      "unit": "experiences",
+      "as_of": "2026-01-05T00:00:00Z"
+    },
+    "Saldo_Goodwill_Anual": {
+      "value": 15000,
+      "unit": "USD",
+      "as_of": "2026-01-05T00:00:00Z"
+    },
+    "Liquidez_Imediata_D0": {
+      "value": 95000,
+      "unit": "USD",
+      "as_of": "2026-01-05T00:00:00Z"
+    }
+  },
+  "fx_authority_limit_usd": 50000,
+  "institution_role": "bank",
+  "nationality": "Brazilian",
+  "private_tier": {
+    "tier_id": "tier-p-004",
+    "annual_mcb_quota": 2,
+    "goodwill_budget_annual_usd": 60000
+  }
+}

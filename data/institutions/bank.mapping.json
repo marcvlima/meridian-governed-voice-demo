@@ -1,0 +1,52 @@
+{
+  "mapping_id": "bank-mapping",
+  "institution_ref": "inst-meridian-bank",
+  "version": "1.0",
+  "fields_map": [
+    {
+      "source_path": "formato",
+      "target_field": "source_format",
+      "required": true
+    },
+    {
+      "source_path": "cliente.id",
+      "target_field": "client_ref",
+      "required": true
+    },
+    {
+      "source_path": "contas",
+      "target_field": "accounts",
+      "required": true,
+      "item_map": {
+        "account_id": "numero",
+        "balance_usd": "saldo_usd",
+        "settlement": "liquidacao"
+      }
+    },
+    {
+      "source_path": "nivel",
+      "target_field": "tier",
+      "required": true,
+      "item_map": {
+        "tier_id": "codigo",
+        "annual_mcb_quota": "cota_mcb_anual",
+        "goodwill_budget_annual_usd": "orcamento_goodwill_usd"
+      }
+    },
+    {
+      "source_path": "alcada_cambio_usd",
+      "target_field": "fx_authority_limit_usd",
+      "required": true
+    },
+    {
+      "source_path": "vinculos",
+      "target_field": "edges",
+      "required": false,
+      "item_map": {
+        "from": "origem",
+        "rel": "tipo",
+        "to": "destino"
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "data_classification": "synthetic_fictional_demo",
+  "persona_id": "P-003",
+  "display_name": "Helena",
+  "civil_name": "Helena Sorensen Witt",
+  "alias": "Helena",
+  "requires_alias": true,
+  "segment": "HNW-Private",
+  "medical_alerts": [
+    {
+      "type": "allergy",
+      "severity": "moderate",
+      "description": "Lactose intolerance — dairy-free catering preferred"
+    }
+  ],
+  "preferences": {
+    "language": "en-GB",
+    "tone": "sober-concierge",
+    "dietary": [
+      "dairy-free"
+    ],
+    "seating": "window",
+    "contact_channel": "voice-private-app"
+  },
+  "affinities": [
+    "equestrian",
+    "design"
+  ],
+  "itinerary": [
+    {
+      "entry_id": "IT-003-A",
+      "date": "2026-03-09",
+      "city": "Copenhagen",
+      "purpose": "design week",
+      "bookings": []
+    }
+  ],
+  "metrics": {
+    "Cota_MoneyCantBuy_Disponivel": {
+      "value": 1,
+      "unit": "experiences",
+      "as_of": "2026-01-05T00:00:00Z"
+    },
+    "Saldo_Goodwill_Anual": {
+      "value": 8000,
+      "unit": "USD",
+      "as_of": "2026-01-05T00:00:00Z"
+    },
+    "Liquidez_Imediata_D0": {
+      "value": 540000,
+      "unit": "USD",
+      "as_of": "2026-01-05T00:00:00Z"
+    }
+  },
+  "fx_authority_limit_usd": 75000,
+  "companions": [
+    {
+      "name": "Anders Witt",
+      "relationship": "husband"
+    }
+  ],
+  "institution_role": "bank",
+  "nationality": "Danish",
+  "private_tier": {
+    "tier_id": "tier-p-003",
+    "annual_mcb_quota": 4,
+    "goodwill_budget_annual_usd": 150000
+  }
+}

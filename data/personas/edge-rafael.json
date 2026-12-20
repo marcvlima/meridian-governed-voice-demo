@@ -1,0 +1,61 @@
+{
+  "data_classification": "synthetic_fictional_demo",
+  "persona_id": "P-002",
+  "display_name": "Rafael",
+  "civil_name": "Rafael Duarte Almeida",
+  "alias": "Rafael",
+  "requires_alias": true,
+  "segment": "HNW-Private",
+  "medical_alerts": [],
+  "preferences": {
+    "language": "pt-BR",
+    "tone": "sober-concierge",
+    "dietary": [],
+    "seating": "window",
+    "contact_channel": "voice-private-app"
+  },
+  "affinities": [
+    "vintage-motors",
+    "golf"
+  ],
+  "itinerary": [
+    {
+      "entry_id": "IT-002-A",
+      "date": "2026-02-03",
+      "city": "Lisbon",
+      "purpose": "property viewing",
+      "bookings": []
+    }
+  ],
+  "metrics": {
+    "Cota_MoneyCantBuy_Disponivel": {
+      "value": 0,
+      "unit": "experiences",
+      "as_of": "2026-01-05T00:00:00Z"
+    },
+    "Saldo_Goodwill_Anual": {
+      "value": 42000,
+      "unit": "USD",
+      "as_of": "2026-01-05T00:00:00Z"
+    },
+    "Liquidez_Imediata_D0": {
+      "value": 320000,
+      "unit": "USD",
+      "as_of": "2026-01-05T00:00:00Z"
+    }
+  },
+  "fx_authority_limit_usd": 100000,
+  "companions": [
+    {
+      "name": "Isabela Moreira",
+      "relationship": "girlfriend"
+    }
+  ],
+  "institution_role": "bank",
+  "nationality": "Brazilian",
+  "private_tier": {
+    "tier_id": "tier-p-002",
+    "annual_mcb_quota": 3,
+    "goodwill_budget_annual_usd": 100000
+  }
+}

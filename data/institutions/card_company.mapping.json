@@ -1,0 +1,47 @@
+{
+  "mapping_id": "card-company-mapping",
+  "institution_ref": "inst-aurora-card",
+  "version": "1.0",
+  "fields_map": [
+    {
+      "source_path": "source_format",
+      "target_field": "source_format",
+      "required": true
+    },
+    {
+      "source_path": "customer_reference",
+      "target_field": "client_ref",
+      "required": true
+    },
+    {
+      "source_path": "card_accounts",
+      "target_field": "accounts",
+      "required": false,
+      "item_map": {
+        "account_id": "pan_ref",
+        "balance_usd": "limit_usd",
+        "settlement": "settle"
+      }
+    },
+    {
+      "source_path": "card_program",
+      "target_field": "tier",
+      "required": true,
+      "item_map": {
+        "tier_id": "program_id",
+        "annual_mcb_quota": "mcb_quota",
+        "goodwill_budget_annual_usd": "goodwill_budget"
+      }
+    },
+    {
+      "source_path": "relationships",
+      "target_field": "edges",
+      "required": true,
+      "item_map": {
+        "from": "from",
+        "rel": "rel",
+        "to": "to"
+      }
+    }
+  ]
+}

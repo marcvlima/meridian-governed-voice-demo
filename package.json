@@ -1,0 +1,32 @@
+{
+  "name": "meridian-governed-voice-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sanitized governed voice demo with local mocks for AWS Context/Greenlight, Azure Voice Live, and ElevenLabs",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "oxlint src tests scripts --deny-warnings",
+    "test": "vitest run tests/",
+    "test:adversarial": "vitest run tests/adversarial/",
+    "provision": "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs provision --dry-run",
+    "eval": "tsx scripts/eval.ts",
+    "demo": "tsx src/orchestrator/demoServer.ts",
+    "build:ui": "npm --prefix demo-ui-v2 run build"
+  },
+  "dependencies": {
+    "@aws-sdk/client-context": "^3.1191.0",
+    "@smithy/hash-node": "^4.5.2",
+    "@smithy/protocol-http": "^5.6.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.5.0",
+    "oxlint": "^1.43.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^5.1.2"
+  }
+}

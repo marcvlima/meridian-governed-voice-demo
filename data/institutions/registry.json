@@ -1,0 +1,21 @@
+{
+  "registry_id": "meridian-institutions",
+  "institutions": [
+    {
+      "institution_id": "inst-meridian-bank",
+      "role": "bank",
+      "client_ref": "P-001",
+      "display_name": "Meridian Private Bank",
+      "extract_ref": "bank.extract.json",
+      "mapping_ref": "bank.mapping.json"
+    },
+    {
+      "institution_id": "inst-aurora-card",
+      "role": "card_company",
+      "client_ref": "P-001",
+      "display_name": "Aurora Card Company",
+      "extract_ref": "card_company.extract.json",
+      "mapping_ref": "card_company.mapping.json"
+    }
+  ]
+}
