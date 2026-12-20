@@ -1,0 +1,18 @@
+# BEGIN apm generated files: /
+/.agents/skills/meridian-demo-provisioning/SKILL.md linguist-generated
+/.agents/skills/meridian-demo-provisioning/scripts/lifecycle.mjs linguist-generated
+/.claude/commands/meridian-configure.md linguist-generated
+/.claude/commands/meridian-evals.md linguist-generated
+/.claude/commands/meridian-install.md linguist-generated
+/.claude/commands/meridian-provision.md linguist-generated
+/.claude/commands/meridian-run.md linguist-generated
+/.claude/commands/meridian-teardown.md linguist-generated
+/.claude/skills/meridian-demo-provisioning/SKILL.md linguist-generated
+/.claude/skills/meridian-demo-provisioning/scripts/lifecycle.mjs linguist-generated
+/.github/prompts/meridian-configure.prompt.md linguist-generated
+/.github/prompts/meridian-evals.prompt.md linguist-generated
+/.github/prompts/meridian-install.prompt.md linguist-generated
+/.github/prompts/meridian-provision.prompt.md linguist-generated
+/.github/prompts/meridian-run.prompt.md linguist-generated
+/.github/prompts/meridian-teardown.prompt.md linguist-generated
+# END apm generated files: /

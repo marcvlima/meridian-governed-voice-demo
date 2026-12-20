@@ -1,0 +1,30 @@
+name: meridian-governed-voice-demo
+version: 0.1.0
+description: Sanitized governed voice demo lifecycle package with mock provisioning and evals
+author: marcvlima
+license: UNLICENSED
+# Intentionally unpinned so any APM-compatible harness can consume the package.
+# targets:
+#   - copilot
+#   - claude
+
+type: hybrid
+includes: auto
+
+dependencies:
+  apm: []
+  mcp: []
+
+scripts:
+  start: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs configure"
+  install: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs install --dry-run"
+  install-execute: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs install --execute"
+  configure: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs configure"
+  provision: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs provision --dry-run"
+  provision-mock: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs provision --execute --mock"
+  run: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs run --dry-run"
+  run-mock-once: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs run --execute --mock --once"
+  evals: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs evals --dry-run"
+  evals-mock: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs evals --execute --mock"
+  teardown: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs teardown --dry-run"
+  teardown-mock: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs teardown --execute --mock --confirm=${MERIDIAN_TEARDOWN_CONFIRM:-}"
