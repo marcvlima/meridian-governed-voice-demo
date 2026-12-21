@@ -2,7 +2,7 @@ name: meridian-governed-voice-demo
 version: 0.1.0
 description: Sanitized governed voice demo lifecycle package with mock provisioning and evals
 author: marcvlima
-license: UNLICENSED
+license: Apache-2.0
 # Intentionally unpinned so any APM-compatible harness can consume the package.
 # targets:
 #   - copilot

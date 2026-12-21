@@ -124,3 +124,7 @@ The sanitized distribution intentionally refuses real cloud provisioning and tea
 ## Security expectations
 
 Before pushing changes, scan the working tree and history for credentials, real cloud identifiers, private endpoints, personal data, strategic documents, and local agent files. Never commit `.env`, `.claude/`, `.agents/`, raw eval artifacts, `node_modules/`, or build output.
+
+## License
+
+Apache-2.0 — see [LICENSE](LICENSE).
