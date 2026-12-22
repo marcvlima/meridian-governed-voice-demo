@@ -92,31 +92,31 @@ const ROUTES: Record<
     category: "CONVERSATIONAL_DRIFT",
     pipeline: "microsoft-foundry-prompt",
     delivery: "alert",
-    target: "Microsoft Foundry — prompt/model adjustment (Nemotron-3-Super BYOM)",
+    target: "Microsoft Foundry — prompt/model adjustment (BYOM deployment)",
   },
   tool_call_accuracy: {
     category: "CONVERSATIONAL_DRIFT",
     pipeline: "microsoft-foundry-prompt",
     delivery: "alert",
-    target: "Microsoft Foundry — prompt/model adjustment (Nemotron-3-Super BYOM)",
+    target: "Microsoft Foundry — prompt/model adjustment (BYOM deployment)",
   },
   task_adherence: {
     category: "CONVERSATIONAL_DRIFT",
     pipeline: "microsoft-foundry-prompt",
     delivery: "alert",
-    target: "Microsoft Foundry — prompt/model adjustment (Nemotron-3-Super BYOM)",
+    target: "Microsoft Foundry — prompt/model adjustment (BYOM deployment)",
   },
   intent_resolution: {
     category: "CONVERSATIONAL_DRIFT",
     pipeline: "microsoft-foundry-prompt",
     delivery: "alert",
-    target: "Microsoft Foundry — prompt/model adjustment (Nemotron-3-Super BYOM)",
+    target: "Microsoft Foundry — prompt/model adjustment (BYOM deployment)",
   },
   task_completion: {
     category: "CONVERSATIONAL_DRIFT",
     pipeline: "microsoft-foundry-prompt",
     delivery: "alert",
-    target: "Microsoft Foundry — prompt/model adjustment (Nemotron-3-Super BYOM)",
+    target: "Microsoft Foundry — prompt/model adjustment (BYOM deployment)",
   },
 };
 

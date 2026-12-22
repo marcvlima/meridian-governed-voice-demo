@@ -9,8 +9,19 @@ demo-ui-v2/dist/
 /evals/
 .meridian-demo/
 .apm/compiled/
+# Local agent state is ignored; only the shared meridian-setup skill is tracked.
 .claude/
 .agents/
+!/.claude/
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/meridian-setup/
+!/.agents/
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/meridian-setup/
 .github/prompts/
 apm_modules/
 build/

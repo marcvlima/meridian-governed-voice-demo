@@ -22,6 +22,23 @@ Run commands from the repository root. The runner is safe by default: `provision
 
 ## Commands
 
+### doctor
+
+```bash
+node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs doctor
+```
+
+Input: the clone; optional `--port=<1024-65535>`. Output: one `[ok]`, `[warn]` or `[blocked]` line per check (Node.js, npm, dependencies in both packages, `.env.example`, `.env` presence, port), each problem with its fix. Read-only; `.env` is never read. Exits non-zero only on blockers.
+
+### setup
+
+```bash
+node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs setup --dry-run
+node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs setup --execute --mock
+```
+
+Input: a fresh clone; optional `--port`. Output: doctor, install, configure, mock provision, evals and a `run --once` smoke check, stopping at the first failing step, then the command to start the demo. If the default port is busy and no `--port` was passed, a free one is chosen and reported. No credential is needed.
+
 ### install
 
 ```bash
@@ -55,7 +72,7 @@ node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs run --dry-run
 node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs run --execute --mock --once
 ```
 
-Input: local demo server and UI; optional `--port=<1024-65535>` (default `8787`). Output for `--once`: the server starts locally, `/audit-trails` answers, and the process is stopped. Without `--once`, the server remains running until interrupted. Missing Azure voice configuration intentionally leaves the UI in text/mock mode.
+Input: local demo server and UI; optional `--port=<1024-65535>` (default `8787`). A busy port fails before anything starts; the other process is left alone. With `--mock`, provider settings from the shell and `.env` are blanked for every child process and the server listens on `127.0.0.1` only; `npm run demo` is the path that loads `.env`. Output for `--once`: the server starts locally, `/audit-trails` answers, and the process is stopped. Without `--once`, the server remains running until interrupted. Missing Azure voice configuration intentionally leaves the UI in text/mock mode.
 
 ### evals
 
@@ -79,7 +96,7 @@ Input: `.meridian-demo/mock-provision-manifest.json`. Output: only the `.meridia
 
 1. Never enable paid services, auto-reload, or real cloud provisioning for this package.
 2. Never commit `.env`, credentials, tokens, real account IDs, private endpoints, raw eval outputs, or local agent state.
-3. Treat missing credentials as mock mode, not as a failure.
+3. Treat missing credentials as mock mode, not as a failure. `--mock` ignores provider credentials even when they are present.
 4. Refuse destructive actions unless the exact confirmation string is present.
 5. Affect only files/resources explicitly created by this lifecycle: `.meridian-demo` for mock provisioning and ignored runtime artifacts.
 6. If a user asks for real cloud behavior, stop and report that this sanitized distribution intentionally provides interfaces, test doubles, and dry-run plans instead.

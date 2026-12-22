@@ -15,7 +15,7 @@ export function selectPolicyGateway(
   if (impl === "greenlight") {
     return new GreenlightGatewayAdapter({
       endpoint: process.env.AWS_GREENLIGHT_ENDPOINT ?? "",
-      region: process.env.AWS_REGION ?? process.env.AWS_GREENLIGHT_REGION ?? "",
+      region: process.env.AWS_REGION || process.env.AWS_GREENLIGHT_REGION || "",
       ...(process.env.AWS_GREENLIGHT_TOKEN
         ? { accessToken: process.env.AWS_GREENLIGHT_TOKEN }
         : {}),

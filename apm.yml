@@ -16,6 +16,9 @@ dependencies:
   mcp: []
 
 scripts:
+  doctor: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs doctor"
+  setup: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs setup --dry-run"
+  setup-mock: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs setup --execute --mock"
   start: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs configure"
   install: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs install --dry-run"
   install-execute: "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs install --execute"
