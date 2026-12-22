@@ -16,7 +16,7 @@ const cfg: VoiceLiveConfig = {
   endpoint: "wss://example.services.ai.azure.com",
   apiKey: "k",
   region: "eastus2",
-  deployment: "nemotron-3-super",
+  deployment: "example-byom-model",
   byomProfile: "byom-azure-openai-chat-completion",
 };
 
@@ -43,7 +43,7 @@ describe("Voice Live session config [FR2, FR3]", () => {
     // BYOM lives on the connect URL: profile=<mode>&model=<deployment>
     const url = buildSessionUrl(cfg);
     expect(url).toContain("profile=byom-azure-openai-chat-completion");
-    expect(url).toContain("model=nemotron-3-super");
+    expect(url).toContain("model=example-byom-model");
   });
 
   it("requests pcm16 in/out, audio+text modalities, tools and transcription", () => {

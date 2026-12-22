@@ -10,12 +10,11 @@ This file records exclusion and substitution decisions by category only. It inte
 
 ## Excluded categories
 
-- Local agent/tooling state and instructions, including `.claude/`, `.devin/`, and `aidlc/`.
-- Raw evaluation outputs, traces, run reports, generated logs, and artifacts.
-- Strategic, visionary, executive, market, design-system, and patent-adjacent narrative documents.
+- Local agent/tooling state and instructions, including `.claude/`, `.devin/`, and `aidlc/`. The one exception is the public setup skill written for this distribution, tracked in `.agents/skills/meridian-setup/` and `.claude/skills/meridian-setup/`; all other content of those directories stays ignored.
+- Raw evaluation outputs, traces, run reports, generated logs, and artifacts. One curated exception: `docs/evidence/ablation-report.md` is a sanitized export of a single summary report, with a context header and its headings nested one level deeper; numbers and scenario rows are unchanged.
+- Internal documents not needed to run or understand the demo.
 - Original repository automation metadata whose assumptions depended on excluded raw artifacts.
 - Real cloud account identifiers, concrete private resource identifiers, private endpoints, and bucket/resource names tied to a real environment.
-- Operational notes that identified internal scoring or production systems.
 - Real credential material: none is required or included.
 
 ## Substitutions

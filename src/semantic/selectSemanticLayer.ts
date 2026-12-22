@@ -19,7 +19,7 @@ export function selectSemanticLayer(
     return new AwsContextAdapter({
       agentContextId: process.env.AWS_AGENT_CONTEXT_ID ?? "",
       connectionId: process.env.AWS_CONTEXT_CONNECTION_ID ?? "",
-      region: process.env.AWS_REGION ?? process.env.AWS_CONTEXT_REGION ?? "us-east-1",
+      region: process.env.AWS_REGION || process.env.AWS_CONTEXT_REGION || "us-east-1",
       accountId: process.env.AWS_ACCOUNT_ID ?? "",
       ...(process.env.AWS_CONTEXT_GLUE_DB
         ? { glueDatabase: process.env.AWS_CONTEXT_GLUE_DB }

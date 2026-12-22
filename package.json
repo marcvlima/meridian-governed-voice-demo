@@ -6,6 +6,9 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
+    "setup": "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs setup --execute --mock",
+    "doctor": "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs doctor",
+    "start:mock": "node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs run --execute --mock",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "oxlint src tests scripts --deny-warnings",

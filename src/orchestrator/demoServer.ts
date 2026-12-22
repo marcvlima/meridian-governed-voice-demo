@@ -51,7 +51,8 @@ import {
  *   - voice: real Azure speech-to-speech via VoiceLiveClient when the env is
  *     configured — mic PCM16/24kHz streams in, tool calls run through the
  *     same governed pipeline, agent PCM audio streams back out.
- * Run: npm run demo  (default :8787)
+ * Run: npm run demo  (default :8787). DEMO_HOST optionally restricts the bind
+ * address; unset listens on all interfaces.
  */
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
@@ -552,7 +553,7 @@ export function createDemoServer(opts: DemoServerOptions = {}): DemoServerHandle
         try {
           if (!contextMcp) {
             contextMcp = opts.contextMcpFactory?.() ?? new ContextMcpClient({
-              region: process.env.AWS_REGION ?? "us-east-1",
+              region: process.env.AWS_REGION || "us-east-1",
               agentContextId: process.env.AWS_AGENT_CONTEXT_ID ?? "",
               ...(process.env.AWS_CONTEXT_CONNECTION_ID
                 ? { connectionId: process.env.AWS_CONTEXT_CONNECTION_ID }
@@ -1337,10 +1338,12 @@ export function createDemoServer(opts: DemoServerOptions = {}): DemoServerHandle
   });
 
   const ready = new Promise<number>((res) => {
-    http.listen(port, () => {
+    const onListening = (): void => {
       const addr = http.address();
       res(typeof addr === "object" && addr ? addr.port : port);
-    });
+    };
+    if (env.DEMO_HOST) http.listen(port, env.DEMO_HOST, onListening);
+    else http.listen(port, onListening);
   });
 
   return {

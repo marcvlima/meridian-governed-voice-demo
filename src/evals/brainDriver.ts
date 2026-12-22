@@ -129,7 +129,7 @@ export async function driveBrainScenario(opts: {
   const contextMcp =
     arm.context === "aws"
       ? new ContextMcpClient({
-          region: process.env.AWS_REGION ?? "us-east-1",
+          region: process.env.AWS_REGION || "us-east-1",
           agentContextId: process.env.AWS_AGENT_CONTEXT_ID ?? "",
           ...(process.env.AWS_CONTEXT_CONNECTION_ID
             ? { connectionId: process.env.AWS_CONTEXT_CONNECTION_ID }

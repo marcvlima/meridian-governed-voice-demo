@@ -93,12 +93,12 @@ const checks: Check[] = [
     },
   },
   {
-    name: "Foundry BYOM quota/region (Nemotron-3-Super)",
+    name: "Foundry BYOM quota/region (BYOM deployment)",
     env: ["AZURE_FOUNDRY_ENDPOINT", "AZURE_FOUNDRY_DEPLOYMENT", "AZURE_FOUNDRY_API_KEY"],
     run: async () => {
       const endpoint = env.AZURE_FOUNDRY_ENDPOINT;
       if (!endpoint) return { ok: false, detail: "AZURE_FOUNDRY_ENDPOINT not set" };
-      if (!env.AZURE_FOUNDRY_DEPLOYMENT) return { ok: false, detail: "AZURE_FOUNDRY_DEPLOYMENT not set (expected nemotron-3-super)" };
+      if (!env.AZURE_FOUNDRY_DEPLOYMENT) return { ok: false, detail: "AZURE_FOUNDRY_DEPLOYMENT not set (expected your BYOM deployment name, e.g. example-byom-model)" };
       return httpProbe(endpoint);
     },
   },

@@ -74,7 +74,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:912bda0873306c9f069f86b994a9a49828cea45baa489fb3417e635b4c7e4d2e
+  content_hash: sha256:e8e949c9b6df496d42e89d4f3f69586091cffde6a08bf35b50c42c0153915621
 - kind: project-relative
   target: claude
   value: .claude/skills/meridian-demo-provisioning/scripts/lifecycle.mjs
@@ -83,7 +83,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:9b1e4f4397a7802c445f23cdfe2600fc5137f2e35bbc617e40c2bfe0d8134d04
+  content_hash: sha256:baec41a8be41317ea363abd7576584de2ddd1ee7342c24ea881f15b457babced
 - kind: project-relative
   target: copilot
   value: .agents/skills/meridian-demo-provisioning
@@ -101,7 +101,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:912bda0873306c9f069f86b994a9a49828cea45baa489fb3417e635b4c7e4d2e
+  content_hash: sha256:e8e949c9b6df496d42e89d4f3f69586091cffde6a08bf35b50c42c0153915621
 - kind: project-relative
   target: copilot
   value: .agents/skills/meridian-demo-provisioning/scripts/lifecycle.mjs
@@ -110,7 +110,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:9b1e4f4397a7802c445f23cdfe2600fc5137f2e35bbc617e40c2bfe0d8134d04
+  content_hash: sha256:baec41a8be41317ea363abd7576584de2ddd1ee7342c24ea881f15b457babced
 - kind: project-relative
   target: copilot
   value: .github/prompts/meridian-configure.prompt.md
@@ -185,16 +185,16 @@ local_deployed_files:
 - .github/prompts/meridian-run.prompt.md
 - .github/prompts/meridian-teardown.prompt.md
 local_deployed_file_hashes:
-  .agents/skills/meridian-demo-provisioning/SKILL.md: sha256:912bda0873306c9f069f86b994a9a49828cea45baa489fb3417e635b4c7e4d2e
-  .agents/skills/meridian-demo-provisioning/scripts/lifecycle.mjs: sha256:9b1e4f4397a7802c445f23cdfe2600fc5137f2e35bbc617e40c2bfe0d8134d04
+  .agents/skills/meridian-demo-provisioning/SKILL.md: sha256:e8e949c9b6df496d42e89d4f3f69586091cffde6a08bf35b50c42c0153915621
+  .agents/skills/meridian-demo-provisioning/scripts/lifecycle.mjs: sha256:baec41a8be41317ea363abd7576584de2ddd1ee7342c24ea881f15b457babced
   .claude/commands/meridian-configure.md: sha256:da574a4428085ef1060290755f64feff3fa727d63a2ff54430c194c3801f56e7
   .claude/commands/meridian-evals.md: sha256:6bdfadcf21a75209e9c3fec99e0a006b515c27bc75ab6593193f7274d05d6f2d
   .claude/commands/meridian-install.md: sha256:e6c01ac589134ef9053af50e60a813b87df58cef671b09dfe3bda1f6c20697a3
   .claude/commands/meridian-provision.md: sha256:3350fe0a66695eb714d739a461eb2a8813f44ae8b7cd7b7aa866c287be2d107c
   .claude/commands/meridian-run.md: sha256:e1394ef449f53ab350a02cad13835a319701a9875ed47a21b83d56c2dea63cf9
   .claude/commands/meridian-teardown.md: sha256:c56f47782c3c041cd3b35d710250fb30c00b38fef90019ecd49754c554f79d18
-  .claude/skills/meridian-demo-provisioning/SKILL.md: sha256:912bda0873306c9f069f86b994a9a49828cea45baa489fb3417e635b4c7e4d2e
-  .claude/skills/meridian-demo-provisioning/scripts/lifecycle.mjs: sha256:9b1e4f4397a7802c445f23cdfe2600fc5137f2e35bbc617e40c2bfe0d8134d04
+  .claude/skills/meridian-demo-provisioning/SKILL.md: sha256:e8e949c9b6df496d42e89d4f3f69586091cffde6a08bf35b50c42c0153915621
+  .claude/skills/meridian-demo-provisioning/scripts/lifecycle.mjs: sha256:baec41a8be41317ea363abd7576584de2ddd1ee7342c24ea881f15b457babced
   .github/prompts/meridian-configure.prompt.md: sha256:414d697add877bb70cbf57c28b2e83e352cd384e843033d4c2b031a14cf92a90
   .github/prompts/meridian-evals.prompt.md: sha256:39d3bb4b0de91635b274dd23462b847b2166cf13310e67b80b8f29b3cf23423c
   .github/prompts/meridian-install.prompt.md: sha256:d3666659826ebff2fbbbd4425ab87ed83dbc6eccd37df3539498009fd01ae342

@@ -1,130 +1,141 @@
 # Meridian Governed Voice Demo
 
-Sanitized, private demo source for a governed voice concierge architecture. The repository is intended for local execution and validation with mocks. It does not require or provision real cloud resources.
+A voice concierge for a fictional private bank. A caller asks for travel, payment or concierge services; before anything is executed, a deterministic policy check decides whether to allow it, deny it or hand the call to a human banker. The repository runs locally with mocks, without credentials or a cloud account.
 
-## What is included
+> **Fictional business case / proof of concept / not production.** All personas, institutions, amounts and receipts are synthetic. Do not use it to handle real customers or money.
 
-- AWS Context semantic-layer adapter and AWS Greenlight policy-gateway adapter, with local/test implementations for offline use.
-- Azure Voice Live realtime client, including the Azure OpenAI realtime fallback seam.
-- ElevenLabs text-to-speech client with injected transport and deterministic mock.
-- Demo orchestrator, policy extraction/engine, provisioning pipeline, offline evals, and React/Vite operator UI.
-- Microsoft Agent Package Manager (APM) manifest and lifecycle skill.
+**The intelligence converses; policy decides.**
 
-All configuration values are placeholders. Persona and CRM records are synthetic fictional fixtures marked with `data_classification: synthetic_fictional_demo`. No real credential, endpoint, account ID, personal record, raw eval output, or local agent state belongs in this repository.
+## Quick start
 
-## Requirements
-
-- Node.js 20 or newer
-- npm
-- Optional: APM CLI 1.x (`pip install apm-cli` or see the Microsoft APM installation docs)
-
-## Install
+You need Node.js 20 or newer (20.19+ for the UI build) and npm.
 
 ```bash
-npm ci
-npm --prefix demo-ui-v2 ci
+git clone https://github.com/marcvlima/meridian-governed-voice-demo.git
+cd meridian-governed-voice-demo
+npm run setup
+npm run start:mock
 ```
 
-Or inspect/execute through the guarded lifecycle:
+Open <http://localhost:8787>. If port 8787 is busy, `setup` picks a free one and prints the start command to use, for example `npm run start:mock -- --port=8788`.
 
-```bash
-node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs install --dry-run
-node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs install --execute
+To try it: change `Input · Ponte` (read-only watcher, the default) to `Input · Microfone`, press `Connect`, then click a scene such as `Act 2 · Over-authority FX`. Without voice settings the console runs in text mode. Parts of the interface are in Portuguese.
+
+## Set up with an AI code assistant
+
+Open the cloned folder in your assistant and paste:
+
+```text
+Set up this repository and show me the demo running in mock mode.
+Read AGENTS.md first, then follow .agents/skills/meridian-setup/SKILL.md.
+Do not create a .env file or use any credential or paid service.
+If a step is blocked, stop and tell me the exact message.
 ```
 
-## Configure
+| File | Purpose | Read by |
+|---|---|---|
+| `AGENTS.md` | project instructions | assistants that support [agents.md](https://agents.md), such as Codex, Cursor and GitHub Copilot |
+| `.agents/skills/meridian-setup/` | setup [Agent Skill](https://agentskills.io) | Codex, Cursor, GitHub Copilot and Gemini CLI document this location; Copilot support varies by surface |
+| `.claude/skills/meridian-setup/` | identical copy of the skill (`CLAUDE.md` imports `AGENTS.md`) | Claude Code |
+| `.gemini/settings.json` | loads `AGENTS.md` as context | Gemini CLI |
+| `apm.yml`, `.apm/` | lifecycle package | [Agent Package Manager](https://github.com/microsoft/apm) (optional) |
 
-`.env.example` documents the supported environment variables with obvious angle-bracket placeholders. Do not commit a real `.env`.
+With APM, name the targets: `apm install --target claude,copilot`. Several assistant folders are present, so APM does not pick one by itself.
 
-Validate the template without reading or writing `.env`:
+## How it works
 
-```bash
-node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs configure
+```mermaid
+flowchart LR
+  C[Caller] --> V[Voice or text input]
+  V --> O[Orchestrator]
+  O --> S[Context: semantic layer]
+  S --> P{Policy verify}
+  P -->|Allow| E[Execute operation]
+  P -->|Deny| D[Deny and explain]
+  P -->|Handoff| H[Structured handoff to a human banker]
+  E --> A[(Audit trail)]
+  D --> A
+  H --> A
 ```
 
-When no real Azure/AWS/ElevenLabs configuration is present, validation and execution use local mocks/test doubles.
+Under-specified requests are held before the policy check and the caller is asked for the missing details. Any error or timeout while reading context, verifying or executing ends in handoff, never in Allow.
 
-## Run locally in mock mode
+## What runs here and what does not
 
-Build the UI and start the demo server:
+| Seam | In mock mode (default) | Live provider code in this repo |
+|---|---|---|
+| Voice | text input, intent mapper | Azure Voice Live and Azure OpenAI realtime client |
+| Context | local semantic layer over `data/` | AWS Context adapter |
+| Policy | local policy engine | AWS Greenlight gateway adapter |
+| Operations | local mock receipts | execution through the gateway adapter |
+| Speech synthesis | test double | ElevenLabs client seam only; the demo server does not use it |
 
-```bash
-npm run build:ui
-npm run demo
-```
+The live code paths are provided as interfaces; this distribution does not set up or test them against real services. Real cloud provisioning and teardown are refused by the lifecycle runner.
 
-The server defaults to port `8787`. Without Azure voice environment variables it runs in text/mock mode.
+**Mock mode ignores your settings.** `npm run setup` and `npm run start:mock` blank every provider variable, whether it comes from your shell or from `.env`, and the server listens on `127.0.0.1` only. `npm run demo` is different: it loads `.env` and your shell, listens on all interfaces unless `DEMO_HOST` is set, and can then call real, possibly paid, services.
 
-For a smoke check that starts, verifies, and stops the server:
+## Commands
 
-```bash
-node .apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs run --execute --mock --once
-```
+| Command | What it does |
+|---|---|
+| `npm run doctor` | read-only environment check |
+| `npm run setup` | from fresh clone to verified mock demo |
+| `npm run start:mock` | serve the demo with mocks, on this machine only |
+| `npm run demo` | serve with your `.env` and shell settings |
+| `npm test` | all tests |
+| `npm run test:adversarial` | adversarial tests |
+| `npm run typecheck` / `npm run lint` | static checks |
+| `npm run build` / `npm run build:ui` | compile server code / build the UI |
+| `npm run eval` | offline golden evals |
 
-## Test, typecheck, and build
+Arguments go after `--`, for example `npm run doctor -- --port=8790`. The runner also offers dry-run-first `provision` and `teardown`; see [the lifecycle skill](.apm/skills/meridian-demo-provisioning/SKILL.md). Mock provisioning writes only `.meridian-demo/`.
 
-```bash
-npm test
-npm run test:adversarial
-npm run typecheck
-npm run build
-npm run build:ui
-```
+Tested on Linux. On Windows and macOS it has not been tested.
 
-Offline golden evals:
+## Repository map
 
-```bash
-npx tsx scripts/eval.ts
-```
+| Path | Content |
+|---|---|
+| `src/` | orchestrator, policy, semantic layer, voice, institutions, provisioning, evals |
+| `demo-ui-v2/`, `demo-ui/` | React operator console and fallback panel |
+| `data/` | fictional personas, institutions, policies and ontology |
+| `tests/`, `scripts/` | test suites and command-line tools |
+| `docs/evidence/` | published evaluation report |
+| `.apm/`, `.agents/`, `.claude/`, `.gemini/` | assistant and lifecycle files |
 
-Eval artifacts are generated under `evals/`, are local-only, and are ignored by git.
+## Evidence
 
-## APM lifecycle
+Two different things; do not read one as the other.
 
-`apm.yml` follows the Microsoft APM 1.x manifest format. Local primitives live under `.apm/`:
+**Ablation run, 2026-12-17** ([full report](docs/evidence/ablation-report.md)): 60 scenarios, with each governed layer switched on or off.
 
-- `.apm/skills/meridian-demo-provisioning/SKILL.md`
-- `.apm/skills/meridian-demo-provisioning/scripts/lifecycle.mjs`
-- `.apm/prompts/meridian-*.prompt.md`
+| Semantic and ontology layers | Normative policy layer | Passed |
+|---|---|---|
+| on | on | 60/60 |
+| on | off | 42/60 |
+| off | on | 37/60 |
+| off | off | 39/60 |
 
-List lifecycle scripts:
+Caveats: the scenarios and their expected outcomes were written by the author; this is a proof of concept, not an independent benchmark; the run used live AWS services in a private environment that this repository does not provide. With no AWS settings in your shell or `.env` (the script loads both), `npx tsx scripts/eval-arms.ts` uses local implementations and gives 60/60, 42/60, **49/60** and 39/60. The policy-only arm differs because the AWS verifier looks up the client's governed record itself, even when the context layer is off, so it still demands the alias and medical alerts that this arm cannot supply and denies more requests. The local engine sees only the empty context it is given.
 
-```bash
-apm run --list
-```
+**Offline eval suite** (`npm run eval`): a separate, smaller golden dataset of demo acts and adversarial scenarios run through the local pipeline and scored by evaluators. It is a regression check of this code.
 
-Safe dry-run entry points:
+## Limits
 
-```bash
-apm run install
-apm run configure
-apm run provision
-apm run run
-apm run evals
-apm run teardown
-```
+- Proof of concept: no authentication on the demo server, no hardening, no availability or performance claims. `start:mock` accepts local connections only; `npm run demo` is reachable from your network unless `DEMO_HOST=127.0.0.1` is set.
+- Text mode maps phrases to operations with a deterministic mapper, not a language model. It understands a narrow set of requests.
+- After the demo asks for missing details, the next message may be taken as the answer.
+- Operations return mock receipts; nothing is booked or exchanged.
+- Each session writes its audit trail to `.audit/` and a recording directory under `/tmp/meridian-rec/`.
 
-Executable mock validation:
+## Security and sanitization
 
-```bash
-apm run install-execute
-apm run provision-mock
-apm run run-mock-once
-apm run evals-mock
-```
-
-Mock teardown is destructive to local lifecycle state and requires the exact confirmation value in an environment variable:
-
-```bash
-MERIDIAN_TEARDOWN_CONFIRM=DELETE_MERIDIAN_GOVERNED_VOICE_DEMO apm run teardown-mock
-```
-
-The sanitized distribution intentionally refuses real cloud provisioning and teardown. Mock provisioning writes only `.meridian-demo/mock-provision-manifest.json`; mock teardown removes only `.meridian-demo` and is idempotent.
-
-## Security expectations
-
-Before pushing changes, scan the working tree and history for credentials, real cloud identifiers, private endpoints, personal data, strategic documents, and local agent files. Never commit `.env`, `.claude/`, `.agents/`, raw eval artifacts, `node_modules/`, or build output.
+Configuration examples in `.env.example` are placeholders only. Never commit `.env`, credentials, real identifiers, private endpoints, raw eval output or local agent state. In `.claude/` and `.agents/`, only the shared `meridian-setup` skill is tracked. What was excluded and substituted is recorded in [SANITIZATION.md](SANITIZATION.md).
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE).
+Apache-2.0, see [LICENSE](LICENSE).
+
+This project has no partnership with, and no endorsement from, Microsoft Azure, Amazon Web Services or ElevenLabs. Product names belong to their owners.
+
+<!-- after the article is published: add article and demo video links -->

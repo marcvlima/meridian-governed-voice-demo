@@ -10,7 +10,7 @@ import WebSocket from "ws";
  *     AZURE_VOICE_LIVE_ENDPOINT, e.g.
  *     wss://<resource>.cognitiveservices.azure.com/voice-live/realtime?api-version=2025-10-01
  *     Session: DragonHD Neural HD voice (no default TTS), azure_semantic_vad
- *     turn detection, BYOM brain = Nemotron-3-Super on the Azure AI Foundry
+ *     turn detection, BYOM brain = a BYOM deployment on the Azure AI Foundry
  *     managed endpoint (AZURE_FOUNDRY_*). [FR2, FR3]
  *
  *  b) Azure OpenAI realtime (interim path, runnable today on a realtime
